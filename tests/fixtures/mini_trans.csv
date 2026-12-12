@@ -1,0 +1,9 @@
+Timestamp,From Bank,Account,To Bank,Account,Amount Received,Receiving Currency,Amount Paid,Payment Currency,Payment Format,Is Laundering
+2022/09/01 00:00,001,A1,002,B1,100.00,US Dollar,100.00,US Dollar,Wire,0
+2022/09/01 00:05,001,A1,002,B1,250.00,US Dollar,250.00,US Dollar,Wire,0
+2022/09/01 00:10,001,A1,002,B1,250.00,US Dollar,250.00,US Dollar,Wire,0
+2022/09/01 01:00,002,B1,003,C1,90.00,Euro,100.00,US Dollar,ACH,1
+2022/09/01 02:00,003,C1,001,A1,200.00,Euro,200.00,Euro,ACH,1
+2022/09/01 03:00,003,C1,003,C1,50.00,Euro,50.00,Euro,Reinvestment,0
+2022/09/02 00:00,01,A1,002,B1,800.00,US Dollar,800.00,US Dollar,Cheque,0
+2022/09/02 01:00,004,D1,002,B1,180.00,Euro,200.00,US Dollar,Cash,0

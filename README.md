@@ -1,0 +1,82 @@
+# Algorithmic Analysis of Financial Transaction Networks
+
+CS-332 Design and Analysis of Algorithms, Group 06
+Khansa Aslam (242887), Nayab Gul (242864), Amna Batool (242881)
+Instructor: Dr. Qurat-ul-Ain
+
+This project models financial transactions as a directed, weighted, temporal multigraph. It uses hand-implemented graph algorithms, with BFS and DFS as the foundation, to find transaction structures that may be suspicious: chains, cycles, fan-in, fan-out and interconnected account groups. The detected patterns are analytical indicators. They are **not** proof of financial crime.
+
+> Status: Phases 0–1 complete (setup, preprocessing, graph construction). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full plan and progress.
+
+## Dataset
+
+Primary dataset: **IBM AML HI-Small** (synthetic), from <https://github.com/IBM/AML-Data> (the files are hosted on Kaggle: *IBM Transactions for Anti Money Laundering*).
+
+Download these three files and place them **unchanged** in `data/raw/`:
+
+| File | Contents |
+|---|---|
+| `HI-Small_Trans.csv` | Transactions: timestamp, sender bank/account, receiver bank/account, amounts and currencies, payment format, `Is Laundering` label |
+| `HI-Small_accounts.csv` | Account-to-bank/entity mapping |
+| `HI-Small_Patterns.txt` | Labelled laundering attempts grouped by pattern type (ground truth for evaluation) |
+
+The raw files are never modified. Processed outputs go to `data/processed/`. Both folders are excluded from git.
+
+## Setup
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Tested with Python 3.11.
+
+## Preprocessing and graph construction
+
+```bash
+python -m src.preprocessing.preprocess
+```
+
+This reads `data/raw/` (without changing it) and writes Parquet files to `data/processed/` and statistics to `results/dataset_summary.json`. It takes about 75 seconds. Then load the graph in Python:
+
+```python
+from src.graph.transaction_graph import load_transaction_graph
+graph = load_transaction_graph("data/processed")   # V = 515,088 accounts, E = 5,078,345 transactions
+graph.successors(0), graph.out_degree(0), graph.edge(0)
+```
+
+The exploration notebook is `notebooks/01_dataset_exploration.ipynb`. Documentation is in `docs/`:
+[dataset.md](docs/dataset.md), [graph_representation.md](docs/graph_representation.md), [algorithmic_opportunities.md](docs/algorithmic_opportunities.md).
+
+## Running tests
+
+```bash
+python -m pytest
+```
+
+## Repository structure
+
+```
+data/raw/            original dataset files (not in git)
+data/processed/      preprocessed data (not in git)
+notebooks/           exploratory analysis
+src/preprocessing/   loading and cleaning
+src/graph/           graph construction (adjacency lists)
+src/algorithms/      hand-implemented algorithms (BFS, DFS, ...)
+src/analysis/        pattern detection and account prioritization
+src/visualization/   plotting helpers
+app/                 Streamlit application
+tests/               pytest test suite
+results/             figures and performance measurements
+docs/                design and algorithm documentation
+```
+
+## Principles
+
+- BFS, DFS and the other selected algorithms are implemented by hand. NetworkX is used only to check our results independently.
+- All statistics, outputs and performance numbers come from real runs. None are made up.

@@ -1,0 +1,25 @@
+# Datasets (large, obtained separately; see README)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Large generated results (small summary CSVs/figures may be committed deliberately)
+results/performance/*.parquet
+results/**/*.html
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Office temp files
+~$*.docx

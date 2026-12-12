@@ -1,0 +1,18 @@
+# Data processing
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14.0          # Parquet storage for processed data
+
+# Visualization
+matplotlib>=3.8        # Experimental charts
+plotly>=5.18           # Interactive charts
+pyvis>=0.3.2           # Interactive network graphs
+streamlit>=1.30        # Application interface
+
+# Testing and validation
+pytest>=7.4
+networkx>=3.2          # Independent validation ONLY (core algorithms are our own)
+
+# Notebooks and report
+jupyter>=1.0
+python-docx>=1.1       # Generating the IEEE-style Word report
