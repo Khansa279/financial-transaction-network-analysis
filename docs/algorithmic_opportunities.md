@@ -1,6 +1,6 @@
 # Algorithmic Opportunities (input to Phase 2)
 
-This assessment is based on the measured structure of the HI-Small graph (`docs/dataset.md`, `docs/graph_representation.md`) and the measured sizes of the labelled pattern attempts. It recommends algorithms. The final selection is made and justified in Phase 2.
+This assessment is based on the measured structure of the HI-Small graph (`docs/dataset.md`, `docs/graph_representation.md`) and the measured sizes of the labelled pattern attempts. It lists the candidates considered after Phase 1. **The final selection differs slightly** (Kosaraju instead of Tarjan, no time-respecting BFS) and is explained in `docs/algorithms.md`.
 
 ## 1. What the data tells us
 

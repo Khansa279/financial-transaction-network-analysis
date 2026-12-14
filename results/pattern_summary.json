@@ -1,0 +1,66 @@
+{
+  "settings": {
+    "max_cycle_length": 12,
+    "window_hours": 96,
+    "fan_threshold": 10
+  },
+  "components": {
+    "total": 494769,
+    "with_2_or_more_accounts": 2928,
+    "largest": [
+      17075,
+      12,
+      11,
+      11,
+      11
+    ]
+  },
+  "cycles": {
+    "total": 12885,
+    "time_ordered": 2686,
+    "by_length": {
+      "2": 3693,
+      "3": 563,
+      "4": 220,
+      "5": 275,
+      "6": 404,
+      "7": 625,
+      "8": 841,
+      "9": 1057,
+      "10": 1327,
+      "11": 1670,
+      "12": 2210
+    },
+    "time_ordered_by_length": {
+      "2": 2514,
+      "3": 116,
+      "4": 18,
+      "5": 8,
+      "6": 7,
+      "7": 5,
+      "8": 6,
+      "9": 1,
+      "10": 6,
+      "11": 4,
+      "12": 1
+    }
+  },
+  "fans": {
+    "fan_in_accounts": 2727,
+    "fan_out_accounts": 2316
+  },
+  "accounts_by_score": {
+    "0": 509668,
+    "1": 5299,
+    "2": 121
+  },
+  "seconds": {
+    "load graph": 13.96,
+    "strongly connected components": 4.16,
+    "cycle search": 5.5,
+    "time-order check": 2.09,
+    "fan-in": 9.89,
+    "fan-out": 10.63,
+    "top-k ranking": 0.89
+  }
+}

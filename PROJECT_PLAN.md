@@ -11,8 +11,8 @@ Status key: ✅ done · 🔄 in progress · 📝 planned, awaiting approval · �
 |---|---|---|
 | 0 | Project setup | ✅ Done |
 | 1 | Dataset analysis, preprocessing and graph construction | ✅ Done |
-| 2 | Algorithm selection, implementation and pattern analysis | 📝 Next, awaiting approval |
-| 3 | Complexity analysis, experimental evaluation and results | ⏳ Not started |
+| 2 | Algorithm selection, implementation and pattern analysis | ✅ Done |
+| 3 | Complexity analysis, experimental evaluation and results | 📝 Next, awaiting approval |
 | 4 | Interactive application, integration and final documentation | ⏳ Not started |
 
 **Working method:** each phase is planned, approved, implemented, tested and documented before the next phase starts. Milestones are committed and pushed by the team.
@@ -167,25 +167,44 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 
 ---
 
-## Phase 2: Algorithm selection, implementation and pattern analysis ⏳
+## Phase 2: Algorithm selection, implementation and pattern analysis ✅
 
-**Goal:** hand-written BFS and DFS, plus a justified set of additional algorithms and the pattern-analysis functions.
+**Goal:** hand-written BFS and DFS, plus a small, justified set of additional algorithms that the team can explain.
 
-Algorithm shortlist, updated with Phase 1 findings (full reasoning in `docs/algorithmic_opportunities.md`; final selection to be approved by the team):
+**Result:** complete. Full explanations are in `docs/algorithms.md`. 174/174 tests pass.
 
-| Algorithm | Problem in our network | Expected complexity |
+| Algorithm | File | Purpose |
 |---|---|---|
-| BFS (mandatory) | Accounts reachable from a chosen account, hop levels, minimum-hop paths | O(V+E) |
-| DFS, iterative (mandatory) | Traversal order, transaction chains, edges pointing back to an earlier account | O(V+E) |
-| Tarjan's strongly connected components | Groups of accounts that can all reach each other; also narrows the cycle search | O(V+E) |
-| Cycle enumeration with a length limit k, plus a time-order check | Circular transfers; a cycle counts only if its timestamps increase | Grows with the number of cycles, limited by k |
-| Time-respecting BFS (earliest arrival) | Chains of transfers that could really happen in that order in time (STACK, SCATTER-GATHER) | O(V + E log E) |
-| Sorting plus a sliding time window | Fan-in and fan-out within a time window Δt | O(E log E) |
-| Heap-based top-k | Ranking accounts by a transparent score | O(V log k) |
+| BFS | `src/algorithms/bfs.py` | Reachable accounts, hop levels, shortest path |
+| DFS | `src/algorithms/dfs.py` | Transaction chains, back edges (cycles) |
+| Kosaraju | `src/algorithms/scc.py` | Interconnected groups; narrows the cycle search |
+| Cycle search (backtracking) + time check (greedy) | `src/algorithms/cycles.py` | Circular transfers that are possible in time |
+| Sorting + sliding window | `src/algorithms/fans.py` | Fan-in and fan-out |
+| Min-heap top-k | `src/algorithms/heap.py` | Account ranking |
 
-Considered and probably excluded: Dijkstra (amounts give no natural non-negative path cost). PageRank is optional.
+`src/analysis/account_ranking.py` runs everything on the full network (about a minute).
 
-Tasks: implement the algorithms → fan-in and fan-out detection → cycles with time ordering → account groups → account indicators and ranking → unit tests (empty, single account, disconnected, no cycles, cycles, parallel edges, alternative paths) → cross-check against NetworkX → one document per algorithm.
+**Changes from the first shortlist:** Kosaraju replaced Tarjan (same cost, easier to explain). Time-respecting BFS was dropped (the cycle time check covers the need). Dijkstra and PageRank were left out.
+
+**Main results**
+
+| Finding | Value |
+|---|---|
+| Groups with 2 or more accounts | 2,928; the largest has 17,075 accounts, the next 12 |
+| Loops of up to 12 accounts | 12,885, of which 2,686 are time-ordered within 96 h |
+| Labelled CYCLE attempts found | 54 of 54 as loops, 49 also time-ordered |
+| Accounts with 10+ partners in 96 h | 2,727 fan-in, 2,316 fan-out |
+| Share of accounts with a laundering label, by score | 1.1% (score 0), 11.3% (score 1), 36.4% (score 2) |
+
+**Problems found and fixed:** the cycle search missed cycles of exactly the maximum length (off by one; now covered by a test against NetworkX), and the time check copied all timestamps for every cycle (about 100 s reduced to about 2 s).
+
+**Deliverables**
+
+- [x] Working BFS and DFS
+- [x] Justified selection of additional algorithms
+- [x] Additional algorithms and pattern-analysis functions
+- [x] Unit tests, checked against NetworkX or brute force
+- [x] Documentation of each algorithm and its role
 
 ---
 
@@ -213,3 +232,4 @@ Tasks: implement the algorithms → fan-in and fan-out detection → cycles with
 |---|---|
 | 2026-12-11 | Phase 0 complete: structure, environment, README, tests (4/4), git init, GitHub remote connected. Dataset profiled. Phase 1 plan written and awaiting approval. |
 | 2026-12-11 | Phase 1 complete: preprocessing pipeline, exchange rates derived from the data, ground truth parsed (3,209/3,209 matched), CSR `TransactionGraph` built by counting sort (V = 515,088, E = 5,078,345), executed exploration notebook with 7 figures, 3 docs, 50/50 tests passing. |
+| 2026-12-14 | Phase 2 complete: BFS, DFS, Kosaraju, cycle search with time check, fan detection and account ranking, run on the full network. 174/174 tests passing. |

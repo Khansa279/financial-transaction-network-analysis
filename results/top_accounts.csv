@@ -1,0 +1,101 @@
+rank,account_id,n_in,n_out,usd_in,usd_out,cycles,fan_in,fan_out,score,reason
+1,515073,1084,168672,479594.79,52762291209.75,0,545,14230,2,received from 545 accounts within 96 h; paid 14230 accounts within 96 h
+2,515074,653,103018,294119.14,30547662865.18,0,328,8846,2,received from 328 accounts within 96 h; paid 8846 accounts within 96 h
+3,515084,150,20497,48574.45,8231813770.98,0,75,1776,2,received from 75 accounts within 96 h; paid 1776 accounts within 96 h
+4,515079,114,16426,35348.59,6656698247.39,0,58,1394,2,received from 58 accounts within 96 h; paid 1394 accounts within 96 h
+5,515077,117,17264,143931.29,5091412492.87,0,61,1421,2,received from 61 accounts within 96 h; paid 1421 accounts within 96 h
+6,515075,108,18663,37914.16,3681521240.07,0,55,1575,2,received from 55 accounts within 96 h; paid 1575 accounts within 96 h
+7,515087,28,13073,6217.32,3121301159.54,0,14,1147,2,received from 14 accounts within 96 h; paid 1147 accounts within 96 h
+8,515085,132,16794,92857.96,3114358922.49,0,68,1432,2,received from 68 accounts within 96 h; paid 1432 accounts within 96 h
+9,515082,48,9471,17994.05,2755592003.4,0,25,826,2,received from 25 accounts within 96 h; paid 826 accounts within 96 h
+10,515080,83,11000,156927.35,2517766142.42,0,42,989,2,received from 42 accounts within 96 h; paid 989 accounts within 96 h
+11,515076,98,13756,59813.93,2459362255.01,0,51,1136,2,received from 51 accounts within 96 h; paid 1136 accounts within 96 h
+12,515081,90,12330,45059.07,2248821837.04,0,45,1056,2,received from 45 accounts within 96 h; paid 1056 accounts within 96 h
+13,515086,47,8290,25618.97,1551207352.6,0,25,697,2,received from 25 accounts within 96 h; paid 697 accounts within 96 h
+14,515078,103,14174,70361.66,1299512128.12,0,55,1182,2,received from 55 accounts within 96 h; paid 1182 accounts within 96 h
+15,515083,37,6431,20891.43,1120191027.43,0,20,547,2,received from 20 accounts within 96 h; paid 547 accounts within 96 h
+16,175393,18,102,71413.68,734972247.73,12,3,19,2,on 12 time-ordered cycle(s); paid 19 accounts within 96 h
+17,153648,33,128,24680873.0,669837558.56,0,10,11,2,received from 10 accounts within 96 h; paid 11 accounts within 96 h
+18,287770,31,35,111584.25,117196632.24,0,15,16,2,received from 15 accounts within 96 h; paid 16 accounts within 96 h
+19,170132,2,160,25097.59,29560985.86,1,2,12,2,on 1 time-ordered cycle(s); paid 12 accounts within 96 h
+20,285003,56,2,25330125.03,8237.77,1,55,2,2,on 1 time-ordered cycle(s); received from 55 accounts within 96 h
+21,102179,57,19,393596.02,22398006.42,2,18,3,2,on 2 time-ordered cycle(s); received from 18 accounts within 96 h
+22,371459,10,204,131249.35,20643970.58,0,10,12,2,received from 10 accounts within 96 h; paid 12 accounts within 96 h
+23,167942,16,3,19294431.6,22265.54,4,12,2,2,on 4 time-ordered cycle(s); received from 12 accounts within 96 h
+24,285098,33,48,147920.62,13318560.17,0,12,14,2,received from 12 accounts within 96 h; paid 14 accounts within 96 h
+25,310625,29,9,207355.18,10450335.15,22,15,8,2,on 22 time-ordered cycle(s); received from 15 accounts within 96 h
+26,294489,12,17,127290.87,9116837.17,0,12,15,2,received from 12 accounts within 96 h; paid 15 accounts within 96 h
+27,314568,57,2,8519032.44,8239.31,1,55,2,2,on 1 time-ordered cycle(s); received from 55 accounts within 96 h
+28,25924,36,2,7139306.07,3078.19,1,18,2,2,on 1 time-ordered cycle(s); received from 18 accounts within 96 h
+29,134323,3,199,9402.85,6676653.98,1,2,14,2,on 1 time-ordered cycle(s); paid 14 accounts within 96 h
+30,377465,16,4,1747706.42,4445049.57,4,13,3,2,on 4 time-ordered cycle(s); received from 13 accounts within 96 h
+31,173626,70,3,5868458.97,84857.28,1,67,2,2,on 1 time-ordered cycle(s); received from 67 accounts within 96 h
+32,365940,16,4,43695.72,4589856.19,1,16,2,2,on 1 time-ordered cycle(s); received from 16 accounts within 96 h
+33,242129,20,2,4492613.34,2825.54,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+34,231789,16,14,1112727.45,3002569.48,0,15,12,2,received from 15 accounts within 96 h; paid 12 accounts within 96 h
+35,254006,22,115,109697.09,3361952.28,1,2,10,2,on 1 time-ordered cycle(s); paid 10 accounts within 96 h
+36,88785,51,2,3391821.38,6948.61,1,50,2,2,on 1 time-ordered cycle(s); received from 50 accounts within 96 h
+37,295582,25,2,3198561.83,2021.95,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+38,275847,30,13,163803.78,3034786.14,0,14,13,2,received from 14 accounts within 96 h; paid 13 accounts within 96 h
+39,60158,24,16,3144788.6,18491.5,1,23,3,2,on 1 time-ordered cycle(s); received from 23 accounts within 96 h
+40,288775,44,2,2688426.32,3618.77,1,43,2,2,on 1 time-ordered cycle(s); received from 43 accounts within 96 h
+41,378848,29,113,142448.64,2381003.97,1,4,11,2,on 1 time-ordered cycle(s); paid 11 accounts within 96 h
+42,24946,42,32,106968.04,2387790.29,1,42,3,2,on 1 time-ordered cycle(s); received from 42 accounts within 96 h
+43,318729,34,2,2466366.98,4670.01,2,17,2,2,on 2 time-ordered cycle(s); received from 17 accounts within 96 h
+44,123880,18,3,44753.98,2382202.1,2,18,2,2,on 2 time-ordered cycle(s); received from 18 accounts within 96 h
+45,310509,55,82,166012.39,2161464.86,12,5,10,2,on 12 time-ordered cycle(s); paid 10 accounts within 96 h
+46,318799,53,2,2019894.11,577.91,1,52,2,2,on 1 time-ordered cycle(s); received from 52 accounts within 96 h
+47,297795,19,2,1987752.59,7759.85,1,19,2,2,on 1 time-ordered cycle(s); received from 19 accounts within 96 h
+48,123679,22,2,1845959.42,53354.85,1,21,2,2,on 1 time-ordered cycle(s); received from 21 accounts within 96 h
+49,147454,17,4,1744318.52,17960.04,1,17,3,2,on 1 time-ordered cycle(s); received from 17 accounts within 96 h
+50,170154,25,247,144359.17,1372412.44,1,3,18,2,on 1 time-ordered cycle(s); paid 18 accounts within 96 h
+51,63748,18,3,1459418.71,45260.63,1,18,2,2,on 1 time-ordered cycle(s); received from 18 accounts within 96 h
+52,284911,51,2,1317547.55,5713.36,1,51,2,2,on 1 time-ordered cycle(s); received from 51 accounts within 96 h
+53,88307,20,2,1307341.0,7878.85,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+54,171128,14,12,145795.78,1063543.49,0,14,11,2,received from 14 accounts within 96 h; paid 11 accounts within 96 h
+55,162297,51,3,726552.03,335541.01,1,50,2,2,on 1 time-ordered cycle(s); received from 50 accounts within 96 h
+56,31579,16,3,29290.22,1011483.72,1,15,2,2,on 1 time-ordered cycle(s); received from 15 accounts within 96 h
+57,114310,26,2,1000233.12,2901.27,1,26,2,2,on 1 time-ordered cycle(s); received from 26 accounts within 96 h
+58,207484,32,14,714707.63,142472.27,0,10,14,2,received from 10 accounts within 96 h; paid 14 accounts within 96 h
+59,63913,18,17,46893.61,684955.72,1,18,3,2,on 1 time-ordered cycle(s); received from 18 accounts within 96 h
+60,170114,5,93,13006.66,644550.96,1,2,12,2,on 1 time-ordered cycle(s); paid 12 accounts within 96 h
+61,163545,18,2,575297.36,3503.82,1,17,2,2,on 1 time-ordered cycle(s); received from 17 accounts within 96 h
+62,242131,22,22,45252.42,509079.71,1,21,3,2,on 1 time-ordered cycle(s); received from 21 accounts within 96 h
+63,68744,33,2,459472.88,4076.51,1,14,2,2,on 1 time-ordered cycle(s); received from 14 accounts within 96 h
+64,266249,45,12,265513.07,138441.91,0,12,12,2,received from 12 accounts within 96 h; paid 12 accounts within 96 h
+65,22114,45,16,188993.91,193759.37,0,11,15,2,received from 11 accounts within 96 h; paid 15 accounts within 96 h
+66,164728,10,45,74592.75,258076.94,20,6,12,2,on 20 time-ordered cycle(s); paid 12 accounts within 96 h
+67,266066,29,11,222125.04,101580.87,0,17,11,2,received from 17 accounts within 96 h; paid 11 accounts within 96 h
+68,346230,21,2,261743.91,3940.17,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+69,329217,31,1,258790.43,470.05,1,11,1,2,on 1 time-ordered cycle(s); received from 11 accounts within 96 h
+70,380154,13,15,123998.91,121248.16,0,13,13,2,received from 13 accounts within 96 h; paid 13 accounts within 96 h
+71,214767,12,12,105295.49,131052.32,0,10,11,2,received from 10 accounts within 96 h; paid 11 accounts within 96 h
+72,100695,16,16,91822.52,141470.47,0,13,15,2,received from 13 accounts within 96 h; paid 15 accounts within 96 h
+73,323762,29,2,210100.49,7050.88,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+74,220333,56,2,146695.06,5658.65,1,55,2,2,on 1 time-ordered cycle(s); received from 55 accounts within 96 h
+75,41547,53,2,133795.43,3364.65,1,52,2,2,on 1 time-ordered cycle(s); received from 52 accounts within 96 h
+76,127558,49,2,119436.56,7723.78,1,49,2,2,on 1 time-ordered cycle(s); received from 49 accounts within 96 h
+77,151980,42,2,121421.83,4408.74,1,42,2,2,on 1 time-ordered cycle(s); received from 42 accounts within 96 h
+78,16369,38,3,103692.54,5769.74,1,38,3,2,on 1 time-ordered cycle(s); received from 38 accounts within 96 h
+79,48664,39,2,93082.93,8605.13,1,38,2,2,on 1 time-ordered cycle(s); received from 38 accounts within 96 h
+80,323601,38,2,92180.52,6260.92,1,25,2,2,on 1 time-ordered cycle(s); received from 25 accounts within 96 h
+81,244086,39,2,91312.06,7080.58,1,38,2,2,on 1 time-ordered cycle(s); received from 38 accounts within 96 h
+82,324647,22,3,61087.32,17120.37,1,21,2,2,on 1 time-ordered cycle(s); received from 21 accounts within 96 h
+83,219882,20,2,65910.18,9337.62,1,19,2,2,on 1 time-ordered cycle(s); received from 19 accounts within 96 h
+84,59636,26,2,71644.27,3268.75,1,26,2,2,on 1 time-ordered cycle(s); received from 26 accounts within 96 h
+85,214300,11,2,21390.25,53502.7,1,11,2,2,on 1 time-ordered cycle(s); received from 11 accounts within 96 h
+86,351575,11,2,30871.36,43495.08,1,11,2,2,on 1 time-ordered cycle(s); received from 11 accounts within 96 h
+87,103125,11,2,16666.27,48775.32,1,10,2,2,on 1 time-ordered cycle(s); received from 10 accounts within 96 h
+88,267230,19,2,58902.76,5782.73,1,19,2,2,on 1 time-ordered cycle(s); received from 19 accounts within 96 h
+89,369367,26,2,60719.76,2263.23,1,26,2,2,on 1 time-ordered cycle(s); received from 26 accounts within 96 h
+90,323261,23,2,58179.97,4652.84,1,23,2,2,on 1 time-ordered cycle(s); received from 23 accounts within 96 h
+91,189815,17,23,33199.22,28597.42,4,15,4,2,on 4 time-ordered cycle(s); received from 15 accounts within 96 h
+92,66497,20,3,51872.18,9649.36,1,18,2,2,on 1 time-ordered cycle(s); received from 18 accounts within 96 h
+93,56071,24,2,54698.11,5496.02,1,22,2,2,on 1 time-ordered cycle(s); received from 22 accounts within 96 h
+94,55702,20,2,50475.54,6422.59,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+95,145992,21,2,50316.1,6062.43,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+96,319827,18,2,52528.35,2675.15,1,17,2,2,on 1 time-ordered cycle(s); received from 17 accounts within 96 h
+97,340725,19,2,49509.01,4078.97,1,19,2,2,on 1 time-ordered cycle(s); received from 19 accounts within 96 h
+98,193300,22,2,51473.54,1718.66,1,20,1,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
+99,326213,20,3,44876.69,8262.92,1,18,2,2,on 1 time-ordered cycle(s); received from 18 accounts within 96 h
+100,62677,20,2,49980.99,2930.02,1,20,2,2,on 1 time-ordered cycle(s); received from 20 accounts within 96 h
