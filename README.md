@@ -6,7 +6,9 @@ Instructor: Dr. Qurat-ul-Ain
 
 This project models financial transactions as a directed, weighted, temporal multigraph. It uses hand-implemented graph algorithms, with BFS and DFS as the foundation, to find transaction structures that may be suspicious: chains, cycles, fan-in, fan-out and interconnected account groups. The detected patterns are analytical indicators. They are **not** proof of financial crime.
 
-> Status: Phases 0–3 complete (setup, graph construction, algorithms, experiments and evaluation). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full plan and progress.
+> Status: Phases 0–3 complete (setup, graph construction, algorithms, experiments and evaluation). In Phase 4 the app is ready; the report and slides are still to come. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full plan and progress.
+
+New to the project? [PROJECT_GUIDE.txt](PROJECT_GUIDE.txt) explains how to run it and how it works, step by step.
 
 ## Dataset
 
@@ -70,6 +72,14 @@ python -m src.visualization.experiment_plots    # charts
 ```
 
 Pseudocode and proofs are in [docs/complexity_and_proofs.md](docs/complexity_and_proofs.md), results and conclusions in [docs/experiments.md](docs/experiments.md).
+
+## Application
+
+```bash
+streamlit run app/main.py
+```
+
+Run the preprocessing and pattern analysis first. The app opens in the browser and has six pages: dataset overview, network explorer, algorithm explorer, suspicious patterns, performance, and account ranking. A walkthrough for the demonstration is in [docs/demo_scenarios.md](docs/demo_scenarios.md).
 
 ## Running tests
 

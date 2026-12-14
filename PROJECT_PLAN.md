@@ -13,7 +13,7 @@ Status key: ✅ done · 🔄 in progress · 📝 planned, awaiting approval · �
 | 1 | Dataset analysis, preprocessing and graph construction | ✅ Done |
 | 2 | Algorithm selection, implementation and pattern analysis | ✅ Done |
 | 3 | Complexity analysis, experimental evaluation and results | ✅ Done |
-| 4 | Interactive application, integration and final documentation | 📝 Next, awaiting approval |
+| 4 | Interactive application, integration and final documentation | 🔄 App done; report and slides pending |
 
 **Working method:** each phase is planned, approved, implemented, tested and documented before the next phase starts. Milestones are committed and pushed by the team.
 
@@ -234,12 +234,14 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 
 ---
 
-## Phase 4: Application, integration and final documents ⏳
+## Phase 4: Application, integration and final documents 🔄
 
-- Multi-page Streamlit app: Dataset Overview, Network Explorer, Algorithm Explorer, Pattern Analysis, Performance, Account Analysis.
-- Demo scenarios (for example, a labelled cycle, a fan-out hub, the path between two flagged accounts).
-- End-to-end app testing; final README.
-- IEEE conference-format report in Word (.docx) and presentation slides.
+- [x] Streamlit app with six pages (`app/`): dataset overview, network explorer, algorithm explorer, suspicious patterns, performance, account ranking
+- [x] Demo scenarios and expected viva questions: `docs/demo_scenarios.md`
+- [x] App tests on the real data: `tests/test_app.py`
+- [ ] IEEE conference-format report in Word (.docx)
+- [ ] Presentation slides
+- [ ] Final README
 
 ---
 
@@ -251,3 +253,4 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 | 2026-12-11 | Phase 1 complete: preprocessing pipeline, exchange rates derived from the data, ground truth parsed (3,209/3,209 matched), CSR `TransactionGraph` built by counting sort (V = 515,088, E = 5,078,345), executed exploration notebook with 7 figures, 3 docs, 50/50 tests passing. |
 | 2026-12-14 | Phase 2 complete: BFS, DFS, Kosaraju, cycle search with time check, fan detection and account ranking, run on the full network. 174/174 tests passing. |
 | 2026-12-14 | Phase 3 complete: pseudocode and proofs, benchmarks on random and real graphs, evaluation against the labels, 8 charts. |
+| 2026-12-14 | Phase 4 app complete: six pages, demo scenarios, 17 app tests. 196/196 tests passing. Report and slides still to do. |

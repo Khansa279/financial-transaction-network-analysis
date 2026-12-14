@@ -166,4 +166,4 @@ This takes about a minute and writes `results/pattern_summary.json`, `results/ti
 
 ## Note on comparing cycles with the labels
 
-The data often has two transfers between the same accounts in the same minute, one labelled and one not. Nothing in the network tells them apart, so cycles must be compared with labelled attempts by the **accounts** involved, not by exact transactions.
+The data often has two transfers between the same accounts in the same minute, one labelled and one not, with different amounts (for example 8,463 USD and 317 USD). Our time check does not look at amounts, so it may pick either. Cycles are therefore compared with labelled attempts by the **accounts** involved, not by exact transactions. Checking that amounts stay similar around a cycle is a possible improvement.

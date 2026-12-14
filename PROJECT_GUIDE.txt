@@ -1,0 +1,356 @@
+================================================================
+PROJECT GUIDE
+Algorithmic Analysis of Financial Transaction Networks for
+Identifying Suspicious Transaction Patterns
+================================================================
+
+CS-332 Design and Analysis of Algorithms, Group 06
+Khansa Aslam (242887), Nayab Gul (242864), Amna Batool (242881)
+Instructor: Dr. Qurat-ul-Ain
+
+CONTENTS
+  1. What the project does
+  2. What you need
+  3. Setup (first time only)
+  4. Preparing the data (first time only)
+  5. Running the app
+  6. How the project works
+  7. The algorithms
+  8. Using the app, page by page
+  9. Main results
+ 10. Optional: experiments and tests
+ 11. Folder structure
+ 12. Common problems
+ 13. Limitations
+
+
+----------------------------------------------------------------
+1. WHAT THE PROJECT DOES
+----------------------------------------------------------------
+Banks process millions of transfers. Looking at each transfer
+alone rarely shows anything unusual. The connections between
+accounts can show more, for example money that travels through
+several accounts and returns to where it started.
+
+This project turns bank transactions into a network (a graph):
+
+  - each account is a point (vertex)
+  - each transaction is an arrow (edge) from sender to receiver
+
+We then use graph algorithms that we wrote ourselves to find:
+
+  - cycles:            A -> B -> C -> A
+  - fan-out:           one account pays many others in a short time
+  - fan-in:            many accounts pay one account in a short time
+  - chains:            A -> B -> C -> D
+  - connected groups:  every account can reach every other account
+
+These patterns are reasons to look closer. They are NOT proof of
+financial crime.
+
+
+----------------------------------------------------------------
+2. WHAT YOU NEED
+----------------------------------------------------------------
+  - Python 3.11 (the version we tested with)
+  - 8 GB of memory. Close other programs before running.
+  - An internet connection for the first setup
+  - The dataset: IBM AML HI-Small (synthetic data, no real people)
+    Search Kaggle for "IBM Transactions for Anti Money Laundering"
+    or start from https://github.com/IBM/AML-Data
+
+You need these three files from it:
+
+    HI-Small_Trans.csv        the transactions
+    HI-Small_accounts.csv     the bank and owner of each account
+    HI-Small_Patterns.txt     the labelled laundering attempts
+
+
+----------------------------------------------------------------
+3. SETUP (FIRST TIME ONLY)
+----------------------------------------------------------------
+The commands are for Windows. Run them in a terminal (PowerShell).
+
+Step 1. Download the project and open its folder:
+
+    git clone https://github.com/Khansa279/financial-transaction-network-analysis.git
+    cd financial-transaction-network-analysis
+
+Step 2. Create a private Python environment and activate it:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+
+    The terminal line now starts with (.venv).
+    On macOS or Linux use: source .venv/bin/activate
+
+Step 3. Install the libraries:
+
+    pip install -r requirements.txt
+
+Step 4. Copy the three dataset files into the folder data\raw.
+        Do not rename or change them.
+
+
+----------------------------------------------------------------
+4. PREPARING THE DATA (FIRST TIME ONLY)
+----------------------------------------------------------------
+Run both commands from the project folder, in this order.
+
+Step 1. Clean the data (a little over a minute on our laptop):
+
+    python -m src.preprocessing.preprocess
+
+Step 2. Find the patterns and rank the accounts (about a minute):
+
+    python -m src.analysis.account_ranking
+
+The results are saved, so you do not need to repeat this.
+Your files in data\raw are never changed.
+
+
+----------------------------------------------------------------
+5. RUNNING THE APP
+----------------------------------------------------------------
+Every time you want to use the app:
+
+    .venv\Scripts\activate
+    streamlit run app/main.py
+
+It opens in your browser. If it does not, go to:
+http://localhost:8501
+
+The first page that needs the network takes a while, because
+5 million transactions are loaded. After that the app is faster.
+Before a presentation, start it a few minutes early.
+
+To stop the app, press Ctrl + C in the terminal.
+
+
+----------------------------------------------------------------
+6. HOW THE PROJECT WORKS
+----------------------------------------------------------------
+
+    dataset files (data/raw)
+        |
+        v
+    1. CLEANING            src/preprocessing
+        |
+        v
+    2. BUILDING THE GRAPH  src/graph
+        |
+        v
+    3. ALGORITHMS          src/algorithms
+        |
+        v
+    4. ANALYSIS            src/analysis
+        |
+        v
+    5. APP                 app
+
+1. Cleaning
+   Reads the 5,078,345 transactions and checks the columns. Gives
+   each account a number (ID). An account is identified by its bank
+   AND its account number, because a few numbers are used at more
+   than one bank. Amounts are converted to US dollars with exchange
+   rates taken from the dataset itself.
+
+2. Building the graph
+   The graph has 515,088 accounts and 5,078,345 transactions. Every
+   transaction is kept, even when two accounts trade repeatedly. We
+   store it as adjacency lists inside flat arrays, built with
+   counting sort in O(V + E) time.
+   (V = number of accounts, E = number of transactions)
+
+3. Algorithms
+   Written by us. NetworkX is used only to check our results and to
+   place the points in drawings.
+
+4. Analysis
+   Runs the algorithms on the whole network and gives each account a
+   score from 0 to 3, one point for each of these:
+     - it is in a time-ordered cycle of 3 or more accounts
+     - it received from 10 or more accounts within 96 hours
+     - it paid 10 or more accounts within 96 hours
+   Equal scores are ordered by the total US dollars moved.
+
+   The laundering labels are not used in the score. They are used
+   afterwards, to check how good the results are.
+
+5. App
+   Shows everything in the browser.
+
+
+----------------------------------------------------------------
+7. THE ALGORITHMS
+----------------------------------------------------------------
+
+BFS (breadth-first search)            src/algorithms/bfs.py
+  Question: who can this account reach, in how few transfers?
+  Idea:     visit accounts level by level, using a queue.
+  Time:     O(V + E)
+
+DFS (depth-first search)              src/algorithms/dfs.py
+  Question: where does a chain of payments lead? Does it come back?
+  Idea:     follow one payment after another as deep as possible,
+            using a stack. An arrow back to an account on the
+            current chain closes a cycle.
+  Time:     O(V + E)
+
+Kosaraju                              src/algorithms/scc.py
+  Question: which accounts can all reach each other?
+  Idea:     run DFS twice, the second time with arrows reversed.
+  Why:      every cycle lies inside one such group, so the cycle
+            search can ignore all other accounts.
+  Time:     O(V + E)
+
+Cycle search and time check           src/algorithms/cycles.py
+  Question: does money return to where it started, and could it
+            really have happened in that order?
+  Idea:     extend a path step by step and go back when it cannot
+            return in time (backtracking). Then check that each
+            payment is later than the one before it, all within
+            96 hours (greedy choice of the earliest later payment).
+  Time:     exponential in the length limit in the worst case,
+            so we limit cycles to 12 accounts.
+
+Sorting and sliding window            src/algorithms/fans.py
+  Question: how many different partners in a short time?
+  Idea:     sort the payments by time, then move two pointers over
+            them.
+  Time:     O(n log n) for an account with n transactions
+
+Min-heap top-k                        src/algorithms/heap.py
+  Question: which accounts should be reviewed first?
+  Idea:     keep only the best k accounts seen so far.
+  Time:     O(V log k)
+
+More detail: docs/algorithms.md
+Pseudocode and proofs: docs/complexity_and_proofs.md
+
+
+----------------------------------------------------------------
+8. USING THE APP, PAGE BY PAGE
+----------------------------------------------------------------
+Where a page asks for an account, pick an example or type an
+account ID (such as 277970) or a bank account number (such as
+800737690). In the drawings, arrows point from sender to receiver.
+
+Dataset overview
+  Size of the data, payment formats, amounts, activity per day and
+  the labelled laundering patterns.
+
+Network explorer
+  One account: what it sent and received, and its largest partners.
+  Path between two accounts: the shortest connection, found by BFS.
+
+Algorithm explorer
+  Choose an algorithm and run it live. The page shows the question
+  it answers, its complexity, its running time and its output.
+  Try:  BFS with 3 transfers, then with 0 (no limit).
+
+Suspicious patterns
+  Cycles, fan-in and fan-out, chains, and connected groups, each
+  with a drawing and the transactions behind it.
+  Try:  Cycles, and open the first one.
+
+Performance
+  Running time, memory, the cost of the cycle search, and how well
+  our results match the labels.
+
+Account ranking
+  Which accounts to review first, and the reason for each one.
+
+A step-by-step demonstration with likely questions and answers is
+in docs/demo_scenarios.md.
+
+
+----------------------------------------------------------------
+9. MAIN RESULTS
+----------------------------------------------------------------
+Precision = how much of what we flag is labelled as laundering.
+Recall    = how much of what is labelled we flag.
+
+  - All 54 labelled cycles were found as loops. 49 of them are also
+    in time order.
+  - For cycles of 4 or more accounts, the time check raises
+    precision from 0.01 to 0.51. Recall falls from 1.00 to 0.84.
+  - Fan-in and fan-out alone are weak signals: recall is about 0.5
+    and precision is below 0.01.
+  - In the first 100 accounts of our ranking, 44% have a laundering
+    label. Among the 100 busiest accounts it is 22%, and among all
+    accounts 1.2%.
+  - Running time grows almost linearly with size, as O(V + E)
+    predicts. On the full network BFS takes 0.7 seconds and
+    Kosaraju 3.3 seconds on our laptop.
+
+More detail: docs/experiments.md
+
+
+----------------------------------------------------------------
+10. OPTIONAL: EXPERIMENTS AND TESTS
+----------------------------------------------------------------
+The measured results are already in the folder results. To repeat
+them:
+
+    python -m src.analysis.benchmark               10-15 minutes
+    python -m src.analysis.evaluation
+    python -m src.visualization.experiment_plots
+
+To run the tests (196 tests, about 3 minutes):
+
+    python -m pytest
+
+
+----------------------------------------------------------------
+11. FOLDER STRUCTURE
+----------------------------------------------------------------
+  data/raw             the original dataset (not on GitHub)
+  data/processed       the cleaned data (not on GitHub)
+  src/preprocessing    cleaning
+  src/graph            building the graph
+  src/algorithms       our algorithms
+  src/analysis         ranking, benchmarks, evaluation
+  src/visualization    charts and network drawings
+  app                  the app
+  tests                automatic tests
+  results              saved results and figures
+  docs                 detailed documentation
+  notebooks            first look at the data
+
+
+----------------------------------------------------------------
+12. COMMON PROBLEMS
+----------------------------------------------------------------
+"running scripts is disabled on this system"
+  PowerShell blocks the activate command. Skip it and start each
+  command with the environment's own Python, for example:
+    .venv\Scripts\python -m pip install -r requirements.txt
+    .venv\Scripts\python -m streamlit run app/main.py
+
+"No module named ..." or "streamlit is not recognized"
+  Activate the environment, then run
+    pip install -r requirements.txt
+  Also check that the terminal is in the project folder.
+
+"Missing files" in the app
+  Do section 4, then reload the page.
+
+The app is slow or stops
+  It is probably short of memory. Close other programs, such as
+  browser tabs, and start it again.
+
+"Port 8501 is already in use"
+  Use another port:
+    streamlit run app/main.py --server.port 8502
+
+
+----------------------------------------------------------------
+13. LIMITATIONS
+----------------------------------------------------------------
+  - The data is synthetic. Results on real bank data may differ.
+  - The 96-hour window and the 12-account limit were chosen after
+    looking at the labelled attempts, so the results for cycles may
+    be better than on new data.
+  - The time check does not compare amounts.
+  - The score is a review order, not a probability of fraud.
