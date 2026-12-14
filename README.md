@@ -6,7 +6,7 @@ Instructor: Dr. Qurat-ul-Ain
 
 This project models financial transactions as a directed, weighted, temporal multigraph. It uses hand-implemented graph algorithms, with BFS and DFS as the foundation, to find transaction structures that may be suspicious: chains, cycles, fan-in, fan-out and interconnected account groups. The detected patterns are analytical indicators. They are **not** proof of financial crime.
 
-> Status: Phases 0–2 complete (setup, graph construction, algorithms and pattern analysis). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full plan and progress.
+> Status: Phases 0–3 complete (setup, graph construction, algorithms, experiments and evaluation). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full plan and progress.
 
 ## Dataset
 
@@ -60,6 +60,16 @@ python -m src.analysis.account_ranking
 ```
 
 Finds connected groups, circular transfers, fan-in and fan-out, and ranks accounts for review. It takes about a minute and writes its results to `results/`. Each algorithm is explained in [docs/algorithms.md](docs/algorithms.md).
+
+## Experiments
+
+```bash
+python -m src.analysis.benchmark                # time and memory, about 10-15 minutes
+python -m src.analysis.evaluation               # precision, recall, F1
+python -m src.visualization.experiment_plots    # charts
+```
+
+Pseudocode and proofs are in [docs/complexity_and_proofs.md](docs/complexity_and_proofs.md), results and conclusions in [docs/experiments.md](docs/experiments.md).
 
 ## Running tests
 

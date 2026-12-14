@@ -2,7 +2,7 @@
 
 Each section explains what problem the algorithm solves, why we need it, how it works, why it is correct, what it costs and what its output tells us. V = accounts, E = transactions.
 
-All algorithms are written by hand in `src/algorithms/`. NetworkX is used only in the tests, to check our answers. Full pseudocode and formal proofs are part of Phase 3.
+All algorithms are written by hand in `src/algorithms/`. NetworkX is used only in the tests, to check our answers. Pseudocode and formal proofs are in `docs/complexity_and_proofs.md`; measurements and evaluation are in `docs/experiments.md`.
 
 ## Overview
 
@@ -152,7 +152,7 @@ Equal scores are ordered by total USD moved.
 | 1 | 5,299 | 601 | 11.3% |
 | 2 | 121 | 44 | 36.4% |
 
-No account scored 3. A higher score does point to more labelled accounts, but most accounts with a score of 1 or 2 are **not** labelled, and 5,712 labelled accounts score 0. The score is a review order, **not a probability of fraud**. The top places go to very large accounts at bank 070, which are more likely to be ordinary high-volume accounts.
+No account scored 3. A higher score does point to more labelled accounts, but most accounts with a score of 1 or 2 are **not** labelled, and 5,712 labelled accounts score 0. The score is a review order, **not a probability of fraud**. The first 15 places go to very large accounts at bank 070. All of them have some labelled transactions, but only 0.14% of their activity, close to the 0.10% of the whole dataset, so this mostly reflects their size.
 
 ---
 
@@ -164,6 +164,6 @@ python -m src.analysis.account_ranking
 
 This takes about a minute and writes `results/pattern_summary.json`, `results/time_ordered_cycles.csv` and `results/top_accounts.csv` (the top 100, each with its reasons).
 
-## Note for the evaluation in Phase 3
+## Note on comparing cycles with the labels
 
 The data often has two transfers between the same accounts in the same minute, one labelled and one not. Nothing in the network tells them apart, so cycles must be compared with labelled attempts by the **accounts** involved, not by exact transactions.

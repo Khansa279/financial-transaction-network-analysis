@@ -12,8 +12,8 @@ Status key: ✅ done · 🔄 in progress · 📝 planned, awaiting approval · �
 | 0 | Project setup | ✅ Done |
 | 1 | Dataset analysis, preprocessing and graph construction | ✅ Done |
 | 2 | Algorithm selection, implementation and pattern analysis | ✅ Done |
-| 3 | Complexity analysis, experimental evaluation and results | 📝 Next, awaiting approval |
-| 4 | Interactive application, integration and final documentation | ⏳ Not started |
+| 3 | Complexity analysis, experimental evaluation and results | ✅ Done |
+| 4 | Interactive application, integration and final documentation | 📝 Next, awaiting approval |
 
 **Working method:** each phase is planned, approved, implemented, tested and documented before the next phase starts. Milestones are committed and pushed by the team.
 
@@ -208,12 +208,29 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 
 ---
 
-## Phase 3: Complexity, experiments and evaluation ⏳
+## Phase 3: Complexity, experiments and evaluation ✅
 
-- For each algorithm: pseudocode, correctness proof, time and space complexity (best, average and worst case where relevant).
-- Benchmark runner: subgraphs of increasing size (about 1K to 5M edges) plus random graphs with controlled V and E. Time measured with `time.perf_counter`, each run repeated 5–10 times and the median reported; peak memory measured with `tracemalloc`. Results saved to `results/performance/`.
-- Charts comparing measured growth with the theoretical complexity (log-log plots).
-- Pattern evaluation against `HI-Small_Patterns.txt` (per pattern type) and the `Is Laundering` labels: precision, recall and F1. Results are reported as pattern detection, not crime classification.
+**Goal:** show in theory and in practice how the algorithms perform, and how useful the findings are.
+
+**Deliverables**
+
+- [x] Pseudocode, correctness proofs, time and space complexity: `docs/complexity_and_proofs.md`
+- [x] Time and memory measurements: `src/analysis/benchmark.py`, `results/performance/`
+- [x] Evaluation with precision, recall and F1: `src/analysis/evaluation.py`, `results/evaluation.json`
+- [x] Charts `results/figures/fig08` to `fig15`: `src/visualization/experiment_plots.py`
+- [x] Results and conclusions: `docs/experiments.md`
+
+**Main results**
+
+| Finding | Value |
+|---|---|
+| Growth exponent on random graphs (1 = linear) | 0.97 to 1.11 for all five graph algorithms |
+| Full network, 5 million transactions | BFS 0.7 s, DFS 1.0 s, Kosaraju 3.3 s, cycle search 4.3 s, fan-out 10.9 s |
+| Cycles of 4+ accounts, without / with the time check | Precision 0.01 / 0.51, recall 1.00 / 0.84, F1 0.01 / 0.63 |
+| Fans (10+ partners) | Recall about 0.5, precision below 0.01: a weak signal alone |
+| First 100 accounts of our ranking | 44% have a label, against 22% for the busiest accounts and 1.2% overall |
+
+**Problem found and fixed:** the first timings were distorted by a slow spell of the laptop. Repeats are now interleaved and everything was measured again.
 
 ---
 
@@ -233,3 +250,4 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 | 2026-12-11 | Phase 0 complete: structure, environment, README, tests (4/4), git init, GitHub remote connected. Dataset profiled. Phase 1 plan written and awaiting approval. |
 | 2026-12-11 | Phase 1 complete: preprocessing pipeline, exchange rates derived from the data, ground truth parsed (3,209/3,209 matched), CSR `TransactionGraph` built by counting sort (V = 515,088, E = 5,078,345), executed exploration notebook with 7 figures, 3 docs, 50/50 tests passing. |
 | 2026-12-14 | Phase 2 complete: BFS, DFS, Kosaraju, cycle search with time check, fan detection and account ranking, run on the full network. 174/174 tests passing. |
+| 2026-12-14 | Phase 3 complete: pseudocode and proofs, benchmarks on random and real graphs, evaluation against the labels, 8 charts. |
