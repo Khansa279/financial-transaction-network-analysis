@@ -110,7 +110,7 @@ Accuracy is not used: 98.8% of accounts have no label, so flagging nobody would 
 
 ## B1. Cycles (fig14)
 
-A cycle counts as correct if it has exactly the accounts of a labelled CYCLE attempt. The 54 attempts involve 49 different groups of accounts.
+A cycle counts as correct if it has exactly the accounts of a labelled CYCLE attempt. The 54 attempts involve 49 different groups of accounts. This is an account-set match, not a transaction match: of the 31 matching time-ordered cycles with 4+ accounts, only 5 use exactly the attempt's transactions.
 
 | Method | Cycle size | Found | Labelled | Correct | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|---|

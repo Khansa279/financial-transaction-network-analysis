@@ -6,15 +6,25 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app import theme  # noqa: E402  (needs the path above)
+
 st.set_page_config(page_title="Transaction Network Analysis", page_icon=":material/hub:", layout="wide")
+theme.apply()
 
-st.navigation([
-    st.Page("pages/overview.py", title="Dataset overview", icon=":material/database:", default=True),
-    st.Page("pages/explorer.py", title="Network explorer", icon=":material/hub:"),
-    st.Page("pages/algorithms.py", title="Algorithm explorer", icon=":material/account_tree:"),
-    st.Page("pages/patterns.py", title="Suspicious patterns", icon=":material/search:"),
-    st.Page("pages/performance.py", title="Performance", icon=":material/speed:"),
-    st.Page("pages/accounts.py", title="Account ranking", icon=":material/format_list_numbered:"),
-]).run()
-
-st.sidebar.caption("Patterns shown here are reasons to look closer. They are not proof of financial crime.")
+page = st.navigation({
+    "Network": [
+        st.Page("views/overview.py", title="Overview", icon=":material/dashboard:", default=True),
+        st.Page("views/explorer.py", title="Network Explorer", icon=":material/hub:"),
+    ],
+    "Algorithms": [
+        st.Page("views/algorithms.py", title="Algorithm Lab", icon=":material/science:"),
+        st.Page("views/performance.py", title="Performance & Evaluation", icon=":material/speed:"),
+    ],
+    "Investigation": [
+        st.Page("views/patterns.py", title="Suspicious Patterns", icon=":material/policy:"),
+        st.Page("views/accounts.py", title="Account Investigation", icon=":material/person_search:"),
+    ],
+})
+st.sidebar.caption("IBM AML HI-Small · synthetic transactions")
+st.sidebar.caption("Detected patterns are reasons to look closer, not proof of laundering.")
+page.run()

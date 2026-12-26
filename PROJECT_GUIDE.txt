@@ -236,30 +236,44 @@ Where a page asks for an account, pick an example or type an
 account ID (such as 277970) or a bank account number (such as
 800737690). In the drawings, arrows point from sender to receiver.
 
-Dataset overview
-  Size of the data, payment formats, amounts, activity per day and
-  the labelled laundering patterns.
+Colours: amber = the selected account, red = a transaction labelled
+as laundering, grey = ordinary, green = a check that passed.
 
-Network explorer
-  One account: what it sent and received, and its largest partners.
-  Path between two accounts: the shortest connection, found by BFS.
+Overview
+  Totals, the two kinds of ground truth (5,177 labelled transactions;
+  3,209 of them in the 370 known attempts), activity per day, payment
+  formats, pattern types, key findings, and an "Open" button for
+  every algorithm.
 
-Algorithm explorer
-  Choose an algorithm and run it live. The page shows the question
-  it answers, its complexity, its running time and its output.
-  Try:  BFS with 3 transfers, then with 0 (no limit).
+Network Explorer
+  Neighbourhood: senders on the left, receivers on the right of the
+  selected account. Click an account or an arrow for details; "Centre
+  on" makes the clicked account the selected one.
+  Reachability: BFS rings, one ring per transfer.
+  Shortest path: the connection with the fewest transfers (BFS).
 
-Suspicious patterns
-  Cycles, fan-in and fan-out, chains, and connected groups, each
-  with a drawing and the transactions behind it.
-  Try:  Cycles, and open the first one.
+Algorithm Lab
+  Run: pick an algorithm, give its input (account, k, window, full
+  network or a range of days), press Run. The page shows the
+  problem, complexity, measured time, a drawing and a table.
+  Compare: BFS vs DFS from the same account (live time and memory),
+  our heap vs sorting everything (same input, same answer), and
+  cycle search for growing k.
+  Try:  BFS with 3 transfers, then the BFS vs DFS comparison.
 
-Performance
-  Running time, memory, the cost of the cycle search, and how well
-  our results match the labels.
+Performance & Evaluation
+  Saved measurements against theory (slopes near 1 = linear),
+  memory, cycle search, top-k, and precision / recall / F1.
 
-Account ranking
-  Which accounts to review first, and the reason for each one.
+Suspicious Patterns
+  Cycles (exact transaction match vs same accounts only), fan-in and
+  fan-out, chains, and connected groups, each with a drawing and the
+  transactions behind it.
+
+Account Investigation
+  The review queue (heap top-k), and for one account: its three
+  score indicators, rank, pattern involvement, partners and
+  transactions. The score is a review order, not a probability.
 
 A step-by-step demonstration with likely questions and answers is
 in docs/demo_scenarios.md.

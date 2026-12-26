@@ -8,39 +8,40 @@ streamlit run app/main.py
 
 Every number below can be seen live in the app.
 
-## 1. The problem (Dataset overview)
+## 1. The problem (Overview)
 
 - 5,078,345 transactions between 515,088 accounts, and only 0.10% are labelled as laundering.
 - **Say:** "Looking at single transactions is not enough. We look at how accounts are connected."
 
-## 2. Following money with BFS (Algorithm explorer → BFS)
+## 2. Following money with BFS (Algorithm Lab → BFS)
 
-- Keep the example *Centre of a labelled fan-out*. With 3 transfers, BFS reaches 239 accounts. Each ring in the picture is one transfer further away.
-- Move the slider to 0 (no limit): 172,043 accounts.
+- Keep the example *277970 · centre of a labelled fan-out*, press **Run BFS**. With 3 transfers, BFS reaches 239 accounts. Each ring in the picture is one transfer further away; the measured time and O(V + E) are shown next to each other.
+- Move the hop limit to 0 (no limit): 172,043 accounts.
+- Open **Compare algorithms → BFS vs DFS** and press Run: both visit the same 172,043 accounts, and DFS needs about twice the memory on this input.
 - **Say:** "Almost everything is connected eventually, so only nearby accounts are meaningful."
 
-## 3. Is there a connection? (Network explorer → Path between two accounts)
+## 3. Is there a connection? (Network Explorer → Shortest path)
 
-- Keep the accounts 227609 and 64100. The shortest connection has 9 transfers.
+- Type 227609 as the account and keep 64100 as the target. The shortest connection has 9 transfers. Click an arrow to list its transactions.
 - The table shows amounts around 8,000 USD moving on, step after step.
 
-## 4. The main result (Suspicious patterns → Cycles)
+## 4. The main result (Suspicious Patterns → Cycles)
 
-- 56 cycles of 4 or more accounts could really have happened in this time order. 31 of them have exactly the accounts of a labelled attempt.
-- Open the first one: 12 accounts, and the money returns to where it started.
+- 56 cycles of 4 or more accounts could really have happened in this time order. 31 of them have the same accounts as a labelled attempt; 5 of those also use exactly the attempt's transactions.
+- Open the first one: 12 accounts, and the money returns to where it started. It is a *same accounts only* match: the time check chose some small unlabelled transfers between the same accounts (9 of its 12 steps are labelled).
 - **Say:** "Loops alone give thousands of false alarms. Checking the time order raises precision from 0.01 to 0.51."
 
-## 5. A weak pattern (Suspicious patterns → Fan-in and fan-out)
+## 5. A weak pattern (Suspicious Patterns → Fan-in / fan-out)
 
 - More than 1,000 accounts pay 12 to 20 others within four days.
 - **Say:** "Many ordinary accounts do this. Alone, it proves nothing, and our evaluation shows that."
 
-## 6. Theory and practice (Performance)
+## 6. Theory and practice (Performance & Evaluation)
 
-- *Running time*: growth exponents close to 1, as O(V + E) predicts.
+- *Theory vs measured*: log-log slopes close to 1, as O(V + E) predicts; the dashed line is a fitted linear model.
 - *Cycle search*: exponential on a random graph, almost flat on the IBM data.
 
-## 7. Where to look first (Account ranking)
+## 7. Where to look first (Account Investigation)
 
 - Show the reasons next to each account. Then switch on *Leave out very large accounts* and explain why: their size alone makes them look like fans.
 - **Say:** "This is a review order, not a probability of fraud."

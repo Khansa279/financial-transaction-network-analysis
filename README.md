@@ -79,7 +79,18 @@ Pseudocode and proofs are in [docs/complexity_and_proofs.md](docs/complexity_and
 streamlit run app/main.py
 ```
 
-Run the preprocessing and pattern analysis first. The app opens in the browser and has six pages: dataset overview, network explorer, algorithm explorer, suspicious patterns, performance, and account ranking. A walkthrough for the demonstration is in [docs/demo_scenarios.md](docs/demo_scenarios.md).
+Run the preprocessing and pattern analysis first. The app opens in the browser (dark theme) and has six pages:
+
+| Page | What it shows |
+|---|---|
+| Overview | Dataset size, ground truth (5,177 labelled transactions vs 3,209 in the 370 known attempts), daily activity, payment formats, pattern types, key findings, and a shortcut to every algorithm |
+| Network Explorer | Large interactive graph around one account (senders left, receivers right), BFS reachability rings and BFS shortest paths. Click an account or arrow for details; "Centre on" moves to that account |
+| Algorithm Lab | Run BFS, DFS, Kosaraju SCC, cycle search, the sliding window or min-heap top-k on the full network or a time window, with measured time, complexity, output drawing and table. Comparisons: BFS vs DFS from the same start (live time and memory), min-heap vs full sort on the same scores, cycle search against k |
+| Performance & Evaluation | Saved benchmarks against theory (log-log slopes), memory, cycle search and top-k experiments, and precision/recall/F1 against the labels |
+| Suspicious Patterns | Time-ordered cycles (exact transaction match vs same accounts only), fan-in/fan-out, DFS chains, strongly connected groups |
+| Account Investigation | Heap review queue, the score's three indicators, rank, pattern involvement, connected accounts and transactions |
+
+Colours have one meaning each: amber = selected account, red = laundering-labelled transaction, grey = ordinary, green = a check that passed. The page files are in `app/views/` (not `app/pages/`, which Streamlit would treat as its older multipage layout and run without `app/main.py`). A walkthrough for the demonstration is in [docs/demo_scenarios.md](docs/demo_scenarios.md).
 
 ## Running tests
 

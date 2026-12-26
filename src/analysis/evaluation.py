@@ -51,6 +51,36 @@ def evaluate_cycles(loops, ordered, attempts: pd.DataFrame) -> list[dict]:
     return rows
 
 
+EXACT, SAME_ACCOUNTS, NO_MATCH = "exact transactions", "same accounts only", "no labelled attempt"
+
+
+def cycle_match_types(cycles: pd.DataFrame, attempts: pd.DataFrame) -> list[str]:
+    """How each found cycle relates to the labelled CYCLE attempts.
+
+    ``cycles`` has space-separated ``accounts`` and ``tx_ids`` (as in
+    results/time_ordered_cycles.csv). ``attempts`` has attempt_id,
+    pattern_type, tx_id and src_id.
+
+    * exact transactions: the trip uses exactly the transactions of one attempt;
+    * same accounts only: same set of accounts as an attempt, but at least one
+      chosen transaction differs (e.g. a parallel transfer in the same minute);
+    * no labelled attempt: no CYCLE attempt has this set of accounts.
+    """
+    attempts = attempts[attempts.pattern_type.astype(str) == "CYCLE"]
+    by_accounts: dict[frozenset, set[frozenset]] = {}
+    for _, attempt in attempts.groupby("attempt_id"):
+        accounts = frozenset(attempt.src_id.astype(int).tolist())
+        by_accounts.setdefault(accounts, set()).add(frozenset(attempt.tx_id.astype(int).tolist()))
+    kinds = []
+    for accounts, tx_ids in zip(cycles.accounts, cycles.tx_ids):
+        trips = by_accounts.get(frozenset(map(int, str(accounts).split())))
+        if trips is None:
+            kinds.append(NO_MATCH)
+        else:
+            kinds.append(EXACT if frozenset(map(int, str(tx_ids).split())) in trips else SAME_ACCOUNTS)
+    return kinds
+
+
 def evaluate_fans(table: pd.DataFrame, attempts: pd.DataFrame) -> list[dict]:
     """Is the centre of each labelled fan among the accounts we flag?"""
     rows = []

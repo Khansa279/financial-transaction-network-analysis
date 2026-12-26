@@ -4,7 +4,8 @@ import pandas as pd
 import pytest
 
 from src.analysis.benchmark import random_graph
-from src.analysis.evaluation import evaluate_cycles, evaluate_fans, scores
+from src.analysis.evaluation import (EXACT, NO_MATCH, SAME_ACCOUNTS, cycle_match_types, evaluate_cycles,
+                                     evaluate_fans, scores)
 from src.visualization.experiment_plots import growth_exponent
 
 
@@ -42,3 +43,12 @@ def test_growth_exponent():
     n = np.array([10.0, 100.0, 1000.0])
     assert growth_exponent(n, 3 * n) == pytest.approx(1)
     assert growth_exponent(n, n**2) == pytest.approx(2)
+
+
+def test_cycle_match_types_separate_exact_and_account_set_matches():
+    # Attempt 0 is the cycle 1 -> 2 -> 3 -> 1 using transactions 10, 11, 12.
+    attempts = pd.DataFrame({"attempt_id": [0, 0, 0, 1, 1], "pattern_type": ["CYCLE"] * 3 + ["FAN-OUT"] * 2,
+                             "tx_id": [10, 11, 12, 20, 21], "src_id": [1, 2, 3, 7, 7]})
+    found = pd.DataFrame({"accounts": ["1 2 3", "2 3 1", "7 8 9", "7"],
+                          "tx_ids": ["10 11 12", "11 12 99", "1 2 3", "20"]})
+    assert cycle_match_types(found, attempts) == [EXACT, SAME_ACCOUNTS, NO_MATCH, NO_MATCH]

@@ -72,7 +72,7 @@ Further facts from Phase 1 (full detail in `docs/dataset.md`):
 | Task | Status |
 |---|---|
 | Inspect the project folder and dataset files | ✅ |
-| Create the modular folder structure (`src/*`, `app/pages`, `tests`, `results`, `docs`, `notebooks`) | ✅ |
+| Create the modular folder structure (`src/*`, `app/views`, `tests`, `results`, `docs`, `notebooks`) | ✅ |
 | Create a virtual environment `.venv` and install dependencies (`requirements.txt`) | ✅ pandas 3.1.2, numpy 2.4.6, pyarrow 26.0.1, streamlit 1.68.0, networkx 3.6.1, pytest 9.2.0, plus matplotlib, plotly, pyvis, jupyter, python-docx |
 | `.gitignore` (datasets and `.venv` excluded, verified) | ✅ |
 | `README.md` with setup steps and dataset instructions | ✅ |
@@ -236,7 +236,7 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 
 ## Phase 4: Application, integration and final documents 🔄
 
-- [x] Streamlit app with six pages (`app/`): dataset overview, network explorer, algorithm explorer, suspicious patterns, performance, account ranking
+- [x] Streamlit app with six pages (`app/`): overview, network explorer, algorithm lab, performance & evaluation, suspicious patterns, account investigation
 - [x] Demo scenarios and expected viva questions: `docs/demo_scenarios.md`
 - [x] App tests on the real data: `tests/test_app.py`
 - [ ] IEEE conference-format report in Word (.docx)
@@ -254,3 +254,4 @@ Final validation on the real data (2026-12-12, one-off checks outside the test s
 | 2026-12-14 | Phase 2 complete: BFS, DFS, Kosaraju, cycle search with time check, fan detection and account ranking, run on the full network. 174/174 tests passing. |
 | 2026-12-14 | Phase 3 complete: pseudocode and proofs, benchmarks on random and real graphs, evaluation against the labels, 8 charts. |
 | 2026-12-14 | Phase 4 app complete: six pages, demo scenarios, 17 app tests. 196/196 tests passing. Report and slides still to do. |
+| 2026-12-26 | App redesign: charcoal theme with one meaning per colour, Algorithm Lab (input, output, measured time, complexity, time-window scope, BFS vs DFS and heap vs sort comparisons), larger clickable Network Explorer, cycle matches split into exact-transaction vs same-accounts, explainable account score. Page files moved to `app/views/` so direct page links work on a fresh server. 199/199 tests passing. |

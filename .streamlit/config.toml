@@ -1,6 +1,39 @@
 [theme]
-base = "light"
-primaryColor = "#257de0"
+base = "dark"
+primaryColor = "#d9a441"
+backgroundColor = "#151516"
+secondaryBackgroundColor = "#1f1f21"
+textColor = "#ece6da"
+borderColor = "#2e2d2b"
+dataframeBorderColor = "#2a2927"
+dataframeHeaderBackgroundColor = "#1c1c1e"
+linkColor = "#d9a441"
+linkUnderline = false
+redColor = "#cf6450"
+orangeColor = "#c48f2e"
+yellowColor = "#d9a441"
+greenColor = "#4fa274"
+grayColor = "#8d877c"
+font = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+headingFont = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+codeFont = "Consolas, 'Cascadia Mono', 'Courier New', monospace"
+headingFontWeights = [600, 600, 600]
+headingFontSizes = ["1.65rem", "1.15rem", "0.98rem"]
+baseFontSize = 14
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 500
+baseRadius = "3px"
+buttonRadius = "3px"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#c48f2e", "#2ba3bb", "#cf6450", "#4fa274", "#c46b9e"]
+
+[theme.sidebar]
+backgroundColor = "#111112"
+secondaryBackgroundColor = "#1a1a1b"
+
+[client]
+toolbarMode = "viewer"
 
 [browser]
 gatherUsageStats = false

@@ -109,7 +109,7 @@ How they fit together: Kosaraju narrows the network → cycle search runs only t
 
 - The time check removes 98% of loops with 4 or more accounts (8,629 → 56).
 - All 54 labelled CYCLE attempts are found as loops. 49 of them pass the time check; the other 5 are not in strict time order in the data.
-- 31 of the 56 time-ordered cycles with 4 or more accounts involve exactly the accounts of a labelled attempt.
+- 31 of the 56 time-ordered cycles with 4 or more accounts involve exactly the accounts of a labelled attempt. Only 5 of these 31 also use exactly the attempt's transactions; in the other 26 the time check picked at least one different transfer between the same accounts (often a parallel transfer in the same minute). The app shows the two cases separately.
 
 **Output.** The accounts on each cycle and one valid sequence of transactions (`results/time_ordered_cycles.csv`, 3 or more accounts). Two-account loops are ordinary two-way business, so they do not count towards the ranking.
 
